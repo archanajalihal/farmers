@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FPO Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <i class="fa-solid fa-wheat-awn"></i>
+                <span>FPO ADMIN</span>
+            </div>
+            <div class="user-info">
+                <span>Welcome, <strong>Manager</strong></span>
+                <a href="index.html" class="btn btn-secondary" onclick="localStorage.removeItem('fpo_current_user')"
+                    style="padding: 8px 15px; font-size: 0.8rem;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar-nav">
+                <a href="#announcements" class="nav-item active" data-section="announcements">
+                    <i class="fa-solid fa-bullhorn"></i> Announcements
+                </a>
+                <a href="#advisories" class="nav-item" data-section="advisories">
+                    <i class="fa-solid fa-seedling"></i> Crop Advisories
+                </a>
+                <a href="#prices" class="nav-item" data-section="prices">
+                    <i class="fa-solid fa-chart-line"></i> Market Prices
+                </a>
+                <a href="#training" class="nav-item" data-section="training">
+                    <i class="fa-solid fa-chalkboard-user"></i> Training & Events
+                </a>
+                <a href="#feedback" class="nav-item" data-section="feedback">
+                    <i class="fa-solid fa-comments"></i> Farmer Feedback
+                </a>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main id="mainContent">
+
+                <!-- Announcements Section -->
+                <section id="announcementsSection">
+                    <div class="section-header">
+                        <h2>Post Announcement</h2>
+                    </div>
+                    <div class="card">
+                        <form id="announcementForm">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" id="annTitle" class="form-input" placeholder="Enter title..."
+                                        required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="annCategory" class="form-select">
+                                        <option value="General">General</option>
+                                        <option value="Subsidy">Subsidy</option>
+                                        <option value="Weather">Urgent Alert</option>
+                                        <option value="Meeting">Meeting</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Message Content</label>
+                                <textarea id="annContent" class="form-textarea" rows="3"
+                                    placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish Announcement</button>
+                        </form>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 40px;">
+                        <h2>Recent Announcements</h2>
+                    </div>
+                    <div id="announcementList" class="grid">
+                        <!-- Dynamic content -->
+                    </div>
+                </section>
+
+                <!-- Advisories Section (Hidden initially) -->
+                <section id="advisoriesSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>New Crop Advisory</h2>
+                    </div>
+                    <div class="card">
+                        <form id="advisoryForm">
+                            <div class="form-group">
+                                <label>Crop Name</label>
+                                <input type="text" id="advCrop" class="form-input" placeholder="e.g. Wheat, Paddy..."
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label>Expert Advice / Tip</label>
+                                <textarea id="advTip" class="form-textarea" rows="3" placeholder="Share farming tips..."
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Post Advisory</button>
+                        </form>
+                    </div>
+                    <div id="advisoryList" class="grid" style="margin-top: 30px;"></div>
+                </section>
+
+                <!-- Market Prices Section (Hidden initially) -->
+                <section id="pricesSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Update Market Prices</h2>
+                    </div>
+                    <div class="card">
+                        <table id="priceTable">
+                            <thead>
+                                <tr>
+                                    <th>Crop Name</th>
+                                    <th>Price (per quintal)</th>
+                                    <th>Trend</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="priceList">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-secondary" onclick="admin.addNewPriceRow()">+ Add New Crop</button>
+                            <button class="btn btn-primary" onclick="admin.saveAllPrices()">Save All Changes</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Training & Events Section -->
+                <section id="trainingSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Add Training Program</h2>
+                    </div>
+                    <div class="card">
+                        <form id="eventForm">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label>Event Title</label>
+                                    <input type="text" id="evtTitle" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" id="evtLocation" class="form-input" required>
+                                </div>
+                            </div>
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label>Date</label>
+                                    <input type="date" id="evtDate" class="form-input" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="evtDesc" class="form-textarea" rows="2" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Schedule Event</button>
+                        </form>
+                    </div>
+                    <div id="eventList" class="grid" style="margin-top: 30px;"></div>
+                </section>
+
+                <!-- Feedback Section -->
+                <section id="feedbackSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Farmer Messages</h2>
+                    </div>
+                    <div id="feedbackList" class="grid">
+                        <!-- Dynamic content -->
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - FPO Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Farmer specific UI tweaks */
+        .weather-banner {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .weather-temp {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .weather-icon {
+            font-size: 3rem;
+            color: var(--accent);
+        }
+
+        .market-card {
+            border-top: 4px solid var(--primary);
+        }
+
+        .trend-up {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .trend-down {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .weather-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo">
+                <i class="fa-solid fa-tractor"></i>
+                <span>FARMER HUB</span>
+            </div>
+            <div class="user-info">
+                <span id="farmerNameDisplay">Welcome, <strong>Farmer</strong></span>
+                <a href="index.html" class="btn btn-secondary" onclick="localStorage.removeItem('fpo_current_user')"
+                    style="padding: 10px 18px; font-size: 0.9rem;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 20px;">
+
+        <!-- Weather Alert Section -->
+        <div id="weatherAlert" class="weather-banner">
+            <div class="weather-info">
+                <i class="fa-solid fa-cloud-sun weather-icon"></i>
+                <div>
+                    <div class="weather-temp">32°C</div>
+                    <div style="font-size: 1.1rem; opacity: 0.9;">Partly Cloudy - Localized rains expected tonight</div>
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-weight: 600; font-size: 1.2rem;">Karnal, Haryana</div>
+                <div style="opacity: 0.8;">March 11, 2024</div>
+            </div>
+        </div>
+
+        <div class="grid grid-2">
+            <!-- Left Column: Announcements & Advisories -->
+            <div class="column">
+                <div class="section-header">
+                    <h2>FPO Announcements</h2>
+                </div>
+                <div id="annFeed" class="grid">
+                    <!-- Dynamic Announcements -->
+                </div>
+
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2>Crop Advisories</h2>
+                </div>
+                <div id="advFeed" class="grid">
+                    <!-- Dynamic Advisories -->
+                </div>
+            </div>
+
+            <!-- Right Column: Prices, Events, Feedback -->
+            <div class="column">
+                <div class="section-header">
+                    <h2>Market Prices</h2>
+                </div>
+                <div class="card market-card">
+                    <table id="priceDisplay">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Current Price</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceRows">
+                            <!-- Dynamic Prices -->
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 15px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                        *Prices updated daily by FPO Management</p>
+                </div>
+
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2>Upcoming Training</h2>
+                </div>
+                <div id="eventFeed" class="grid">
+                    <!-- Dynamic Events -->
+                </div>
+
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2>Contact FPO Office</h2>
+                </div>
+                <div class="card">
+                    <form id="farmerMessageForm">
+                        <div class="form-group">
+                            <label>How can we help you today?</label>
+                            <textarea id="farmerMsg" class="form-textarea" rows="4"
+                                placeholder="Type your question or problem here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; padding: 18px; font-size: 1.1rem;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/farmer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FPO Connect - Farmers' Digital Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="card login-card">
+      <div class="logo">
+        <i class="fa-solid fa-wheat-awn"></i>
+        <span>FPO CONNECT</span>
+      </div>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Digital Gateway for Farmers</p>
+      
+      <h2>Welcome Back</h2>
+
+      <div class="role-chips" id="roleSelection">
+        <div class="role-chip active" data-role="farmer">
+          <i class="fa-solid fa-tractor"></i>
+          <span>Farmer</span>
+        </div>
+        <div class="role-chip" data-role="admin">
+          <i class="fa-solid fa-user-tie"></i>
+          <span>Admin</span>
+        </div>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <input type="text" class="form-input" id="username" placeholder="Phone Number / Username" required>
+        </div>
+        <div class="form-group" id="passwordGroup" style="display: none;">
+          <input type="password" class="form-input" id="password" placeholder="Password (Admin Only)">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 16px;">
+          Login to Dashboard
+        </button>
+      </form>
+      
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">
+        Don't have an account? <a href="#" style="color: var(--primary); font-weight: 600;">Register as Member</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
